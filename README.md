@@ -16,3 +16,7 @@
 - [Kokoro 中文语音模型](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) 已用于预制十段中文建筑讲解。英文与即时回答使用设备语音。本机听写还取决于设备及系统权限。
 - 史实引用地方志、政府和文物公开资料。 [出处清单](site/出处清单.html)
 - 3.2 的应用源码与正式包所带版本逐文件核对。 [公网作品](https://saig.lantian.online/23/)
+
+## 比赛版本
+
+3.2 正式包的应用源码入口。 [对应 Git 提交](https://github.com/clinsons-cloud/saig-23-jiang-an-guide/commit/dc331355885c8466715843dfae6f2dd4551b555a)
