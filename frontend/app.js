@@ -144,7 +144,7 @@ function showTips(){
  t('手机局域网模式下，点输入框，轻点系统键盘上的麦克风。若没看到麦克风，请在系统键盘中启用听写或语音输入。','On a phone, tap the text field and use the microphone on the system keyboard. Enable dictation in keyboard settings if needed.'),
  location.protocol==='https:'?t('电脑点击麦克风，允许浏览器使用语音输入。听写不可用时，可使用系统听写或打字。','On desktop, select the microphone and allow browser dictation. You can also use system dictation or type.'):t('电脑用 Chrome 打开启动器给出的 127.0.0.1 地址，允许麦克风。显示“本机离线听写”时，声音仅在这台 Mac 处理。也可用 Mac 键盘听写。','On the host Mac, use Chrome at the 127.0.0.1 address. Allow microphone access or use the Mac dictation shortcut.'),
  t('此浏览器会记住路线、当前站、语言、播放速度、讲稿展开状态和中文播放位置。在「•••」选「重新开始一个新的规划」即可清除。','This browser remembers your route, stop, language, speed, transcript view and Chinese playback position. Choose Start a new plan to clear them.'),
- t('开启智能检索时，发送的问题文字和资料编号会交给赛事模型匹配。浏览器或系统可能在线处理语音，请勿口述隐私。手机录音不会传到这台电脑。导览不保存录音和问题。','With AI search, submitted text and reference IDs are sent to the competition model. Speech may be processed online by your browser or keyboard. Avoid personal information. Phone audio is not sent to the host Mac. The guide does not save recordings or questions.')])d.append(elem('p','',str));
+ t('开启智能检索时，发送的问题文字和资料编号会交给赛事模型匹配。浏览器或系统可能在线处理语音，请勿口述隐私。手机录音不会传到这台电脑。导览不保存录音和问题。后台只汇总匿名路线顺序、语言和资料编号。','With AI search, submitted text and reference IDs are sent to the competition model. Speech may be processed online by your browser or keyboard. Avoid personal information. Phone audio is not sent to the host Mac. The guide does not save recordings or questions. It counts anonymous route orders, languages and evidence IDs.')])d.append(elem('p','',str));
  if(recAPI&&isSecureContext&&offlineMode)d.append(btn(t('重试网页麦克风','Retry browser microphone'),()=>{offlineMode=false;renderMic();$('sheet').close();dictate()},'option'))
 }
 $('allfacts').onclick=showAll;$('phone').onclick=showPhone;$('tips').onclick=()=>{if(panel.isOpen())panel.close();showTips()};
@@ -212,7 +212,15 @@ function spokenStory(){
 }
 function showRoute(nextPlan){
  saveWalk();tracking=false;cancelPending();stopMic();stopSound();panel.close({restoreFocus:false});
- if(nextPlan){plan=nextPlan;stops=plan.stops}
+ if(nextPlan){
+  plan=nextPlan;stops=plan.stops;
+  if(stops.length>=2&&location.protocol.startsWith('http')){
+   // Store only the ordered building IDs and language; never the visitor's prompt.
+   fetch('route/record',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({stops:stops.map(x=>x.id),lang:lang?'en':'zh'}),keepalive:true})
+    .catch(()=>{ /* The tour remains available if the server is offline. */ });
+  }
+ }
  const keep=sameRoute();
  b=keep?stops.find(x=>x.id===bookmark.id):stops[0];
  preview=true;history=[];prior=[];done.clear();$('story').open=false;

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江岸慢慢讲 · 23 号使用与验收</title>
+<link href="../frontend/theme.css" rel="stylesheet">
+<script src="../frontend/theme.js"></script>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--theme-soft);font:15px/1.7 "PingFang SC",system-ui,sans-serif;color:var(--theme-text);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{background:var(--theme-surface);max-width:210mm;margin:auto;padding:12mm 15mm}
+header,footer,.line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--theme-border);padding-bottom:10px;font-size:13px;font-weight:600;letter-spacing:1px}
+small,footer{color:var(--theme-muted);font-size:12px}
+h1,h2,p{margin:0}h1{font:800 43px/1.35 "Songti SC",serif;letter-spacing:5px;margin:18px 0 2px}
+h2{font:700 21px/1.45 "Songti SC",serif;margin:18px 0 6px}
+a{color:var(--theme-link);text-underline-offset:3px}
+.stats{margin:17px 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--theme-accent);color:var(--theme-surface);padding:14px 20px;border-radius:13px;gap:10px}
+.stats b{font-size:24px;margin-right:7px}
+.row{padding:8px 0;border-top:1px solid var(--theme-border);display:grid;grid-template-columns:98px 1fr;gap:12px}
+.row b{color:var(--theme-accent)}
+.summary{background:var(--theme-soft);padding:13px 16px;border-radius:12px;font-size:14px}
+code{font:13px ui-monospace,Menlo,monospace}
+footer{border-top:1px solid var(--theme-border);margin-top:17px;padding-top:10px}
+.note{font-size:13px;line-height:1.65;color:var(--theme-muted)}
+@media screen and (max-width:680px){main{padding:19px}h1{font-size:34px}.stats{padding:12px 10px;font-size:12px}.stats b{display:block;font-size:20px}.row{grid-template-columns:1fr;gap:0}header{font-size:12px}code{overflow-wrap:anywhere}}
+@media print{main{min-height:296mm;padding-block:10mm}h2{margin-top:14px}.stats{margin-block:14px}.row{padding-block:7px}footer{margin-top:12px}#themeToggle{display:none}a{color:var(--theme-text);text-decoration:none}}
+</style>
+</head>
+<body><main>
+<header><span>T04　/　23 号　·　江岸区墨以文化</span><span>2026.12.19　/　3.4 发布版</span></header>
+<div class="line"><h1>江岸慢慢讲</h1><button type="button" id="themeToggle" aria-label="切换深浅色"></button></div>
+<p>点一栋楼，先听故事。想知道哪句话有依据，点句末的编号就能查到原文。</p>
+<div class="stats"><span><b>10 栋</b>老建筑</span><span><b>97 条</b>双语史料</span><span><b>23 个</b>公开来源</span></div>
+<div class="summary">
+<strong>在线导览</strong>　<a href="https://saig.lantian.online/23/">https://saig.lantian.online/23/</a>　·　<a href="https://saig.lantian.online/23/出处清单.html">出处清单</a>　·　<a href="https://github.com/clinsons-cloud/saig-23-jiang-an-guide-review">GitHub 源码</a><br>
+<strong>本机核验</strong>　Python 3.9 以上，在根目录执行 <code>./deploy.sh</code>，再打开 <a href="http://127.0.0.1:18223/console">本机后台</a>。
+</div>
+<h2>五分钟体验</h2>
+<div class="row"><b>00:00　选楼</b><p>滑动十栋建筑，点一栋听中文讲解。顶栏可切深浅色，「•••」还可选暖色或冷色。切换建筑后，屏幕会更新建筑参考坐标。</p></div>
+<div class="row"><b>00:45　选线</b><p>点「选路线」，对比亲子三站和火车与银行四站。看图列顺序，点「路线图」查看道路、站序和重复路段，并可保存图片。</p></div>
+<div class="row"><b>01:35　续听</b><p>点大智门车站，听欢迎词、报站和正文。选第二站詹天佑故居，关页重开，点「继续」。更换计划可在「•••」重新开始。</p></div>
+<div class="row"><b>02:25　查证</b><p>问“詹天佑故居是谁设计的？”点编号 10 查原文。切到 EN 后问 “Who designed this house?” 再试编造私人对话，核对拒答。</p></div>
+<div class="row"><b>03:45　核验</b><p>本机运行后，核对本机路线和问答，点「展开实际表结构」。停止服务，用相同配置重启，核对两张表的记录。技术步骤见 DEPLOY.md。</p></div>
+<h2>验收依据</h2>
+<p>导师 20 问至少答对 17 问占 35 分，逐条出处 30 分，不编造 20 分，说明完整 15 分。编造史实或戏说历史人物会使本单归零。</p>
+<p class="note">本机自测 20 道中英文问题均命中预期史料编号。导师现场换题另验。五张实测图依次展示导览、亲子三站、四站开场、问答与拒编、后台记录。</p>
+<h2>技术与使用边界</h2>
+<p class="note">前端 H5，后台 Python，数据库 SQLite。赛事模型 qwen3.8-flash 匹配已核史料，未配置时改用本地检索。中文音轨由 Kokoro 合成，英文和问答依赖设备语音。续听进度留在原浏览器，数据库不保存提问原文、定位或录音。</p>
+<p class="note">建筑和街区资料来自政府公开信息，核对日为 2026 年 12 月 18 日。插画为 AI 意象图。道路数据 © OpenStreetMap contributors，ODbL。路线仅供参考，实际定位须主动授权。</p>
+<footer><span>江岸老街故事讲解智能体</span><span>SAIG　/　武汉　·　01</span></footer>
+</main></body></html>

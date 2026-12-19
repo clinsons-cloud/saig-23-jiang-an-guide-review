@@ -1,0 +1,152 @@
+/* Shared palette for the visitor, evidence catalogue and local administration. */
+:root {
+  --theme-surface: #fffdf6;
+  --theme-text: #183e37;
+  --theme-muted: #536e64;
+  --theme-accent: #174f46;
+  --theme-border: #e1dccd;
+  --theme-soft: #eee9da;
+  --theme-link: #a24625;
+}
+html[data-theme="cool"] {
+  color-scheme: light;
+  --ink:#173b51; --pine:#225c80; --peach:#85491e; --paper:#edf5f8;
+  --muted:#426377; --line:#b9d2df;
+  --theme-surface:#f9fdff; --theme-text:var(--ink); --theme-muted:var(--muted);
+  --theme-accent:var(--pine); --theme-border:var(--line); --theme-soft:#dcebf3;
+  --theme-link:#8a461d; --theme-bg:#dcebf3; --theme-edge:#c3dce9;
+  --theme-pebble:#f8fcff; --theme-shadow:#799fb4;
+  --theme-wash1:#b7d9eb80; --theme-wash2:#b4d8e255;
+  --theme-number:#4b6476; --theme-cite:#e8eff9; --theme-focus:#27668f;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink:#f0efeb; --pine:#167c72; --peach:#f3ba91; --paper:#171b20;
+  --muted:#b4c2c7; --line:#3b484b;
+  --theme-surface:#242b31; --theme-text:var(--ink); --theme-muted:var(--muted);
+  --theme-accent:#78dac7; --theme-border:var(--line); --theme-soft:#29343c;
+  --theme-link:#ffbf93; --theme-bg:#101418; --theme-edge:#26323c;
+  --theme-pebble:#485159; --theme-shadow:#101217;
+  --theme-wash1:#284b4a80; --theme-wash2:#493b3355;
+  --theme-number:#efbb8d; --theme-cite:#483b33; --theme-focus:#8de2d0;
+}
+#themePicker {
+  appearance:auto; min-height:36px; border:1px solid var(--theme-border);
+  border-radius:9px; background:var(--theme-surface); color:var(--theme-text);
+  font:inherit; padding:4px 8px; max-width:100%;
+}
+#extras .tools .theme-choice { display:flex; gap:15px; align-items:center; }
+html:not([data-theme="warm"])[data-theme] {
+  background: radial-gradient(ellipse at 45% 28%,var(--theme-bg),var(--theme-edge));
+  color:var(--theme-text);
+}
+html:not([data-theme="warm"])[data-theme] .guide {
+  background:var(--paper);
+  border-color:var(--theme-edge);
+}
+html:not([data-theme="warm"])[data-theme] .guide::before,
+html:not([data-theme="warm"])[data-theme] .guide::after {border-color:var(--theme-edge)}
+html:not([data-theme="warm"])[data-theme] .guide header {background:var(--paper)}
+html:not([data-theme="warm"])[data-theme] .guide.landing #welcome {
+  background:radial-gradient(ellipse 48% 28% at 104% 25%,var(--theme-wash1),transparent),
+  radial-gradient(ellipse 44% 30% at -6% 69%,var(--theme-wash2),transparent),var(--paper)
+}
+html:not([data-theme="warm"])[data-theme] .guide #canvas #home {
+  background:linear-gradient(transparent,var(--paper) 20%);
+}
+html:not([data-theme="warm"])[data-theme] .guide :is(.row,#home #samples:not([hidden]),#prompts button,.option) {
+  background:var(--theme-surface); border-color:var(--theme-border);color:var(--theme-text);
+}
+html:not([data-theme="warm"])[data-theme] .guide :is(#narration,.reply) {color:var(--theme-text)}
+html:not([data-theme="warm"])[data-theme] .guide :is(.reply,#close,#inputclose,#shut,.player.live #speed,#mic) {
+  background:var(--theme-soft);color:var(--theme-text)
+}
+html:not([data-theme="warm"])[data-theme] .guide :is(#pin,.cite,.reply .cite) {
+  background:var(--theme-cite);color:var(--theme-link)
+}
+html:not([data-theme="warm"])[data-theme] .guide :is(#near,#previewMap,#story summary,.label button,.answerfoot button,#summary .mapOpen,#modelnote button,.reply .place-choice button,.reply small) {
+  color:var(--theme-accent);border-color:var(--theme-border)
+}
+html:not([data-theme="warm"])[data-theme] .guide :is(#coord,#walkHint,#welcome>small,#summary,#q::placeholder) {color:var(--theme-muted)}
+html:not([data-theme="warm"])[data-theme] .guide :is(#steps button:not([aria-current="true"]),#mapScroll) {
+  background:var(--theme-soft);color:var(--theme-text)
+}
+html:not([data-theme="warm"])[data-theme] .guide #canvas #steps button:not([aria-current="true"]) {background:var(--theme-soft);color:var(--theme-text)}
+html:not([data-theme="warm"])[data-theme] .guide :is(.trailhead::after,#extras .tools>*:not([hidden]),#intro #trip) {border-color:var(--theme-border)}
+html:not([data-theme="warm"])[data-theme] .guide .trailhead::after {background:var(--theme-border)}
+html:not([data-theme="warm"])[data-theme] .guide #stones small {color:var(--theme-number)}
+html:not([data-theme="warm"])[data-theme] .guide .rock::after {border-color:var(--theme-number);opacity:.72}
+html:not([data-theme="warm"])[data-theme] .guide .pebble {border-color:var(--theme-pebble);box-shadow:0 5px 0 var(--theme-shadow)}
+html:not([data-theme="warm"])[data-theme] .guide :is(#prev,#next) {background:var(--theme-surface);color:var(--theme-text)}
+html:not([data-theme="warm"])[data-theme] .guide .reply .source-kind {color:var(--theme-link)}
+html:not([data-theme="warm"])[data-theme] .guide :is(button,a,input,select):focus-visible {outline-color:var(--theme-focus)}
+html[data-theme="dark"] .guide :is(#extras .tools>*:hover,#prompts button:hover) {background:#334249}
+html[data-theme="dark"] .guide :is(#mic.listening,#micnote:not(:empty)) {background:#683f31;color:#ffe6d4}
+html[data-theme="dark"] .guide :is(#send,#routes,#play,#resumeTrip,.listen,.ask,#canvas #steps [aria-current="true"],#downloadMap) {background:#167c72;color:#fff}
+html:not([data-theme="warm"])[data-theme] :is(.admin,.source-page) {
+  background:var(--paper);color:var(--theme-text)
+}
+html:not([data-theme="warm"])[data-theme] :is(.admin,.source-page) :is(article,section div,#catalog div,select,input,button,nav,#engine) {
+  background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)
+}
+html:not([data-theme="warm"])[data-theme] :is(.admin,.source-page) :is(th,p,small) {color:var(--theme-muted)}
+html:not([data-theme="warm"])[data-theme] :is(.admin,.source-page) :is(a,summary) {color:var(--theme-link)}
+html:not([data-theme="warm"])[data-theme] :is(.admin,.source-page) :is(th,td,article) {border-color:var(--theme-border)}
+
+html:not([data-theme="warm"])[data-theme] .guide #q::placeholder {color:var(--theme-muted)}
+html:not([data-theme="warm"])[data-theme] .guide #home #samples button {color:var(--theme-accent)}
+html:not([data-theme="warm"])[data-theme] .source-page :is(section,footer,header) {background:var(--paper);color:var(--theme-text)}
+html:not([data-theme="warm"])[data-theme] .source-page :is(section,footer) {background:var(--theme-surface);border-color:var(--theme-border)}
+html:not([data-theme="warm"])[data-theme] .source-page article {background:transparent}
+html:not([data-theme="warm"])[data-theme] .source-page :is(i,#count) {color:var(--theme-muted)}
+html:not([data-theme="warm"])[data-theme] .source-page article b {color:var(--theme-link)}
+html:not([data-theme="warm"])[data-theme] .source-page footer p {border-color:var(--theme-border)}
+html:not([data-theme="warm"])[data-theme] .guide #countLabel {color:var(--theme-number)}
+
+/* Keep the contrast switch in the existing header at every width. */
+#themeToggle {
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  height:40px; min-width:40px; flex:none; padding:0 4px; margin:0;
+  color:var(--theme-accent); border:0; border-radius:20px; background:transparent;
+  font:500 14px/1 system-ui,sans-serif; cursor:pointer; white-space:nowrap;
+}
+#themeToggle svg { width:18px; height:18px; }
+#themeToggle:hover { background:var(--theme-soft); }
+#themeToggle:focus-visible { outline:2px solid currentColor; }
+.guide header {background:var(--paper)}
+.guide .top { gap:6px; padding-inline:14px; }
+.guide .brand { white-space:nowrap; }
+.guide #near { padding-inline:10px; white-space:nowrap; }
+.guide #more { width:33px; }
+.guide header button { flex:none; }
+html[data-theme="dark"] .guide :is(#coord,#walkHint,#welcome>small,.location,#playernote,#duration,#credit,#routeTitle,#modelnote,#tips,#details p,#details small,.answerfoot) {color:var(--theme-muted)}
+html[data-theme="dark"] .guide :is(#sheet a,#sheet .cite,#story a,#story .cite) {color:var(--theme-link)}
+html[data-theme="dark"] .guide #details .option {color:var(--theme-text)}
+html[data-theme="dark"] .guide #mapDialog {background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .guide .mapbar a:not(#downloadMap) {color:var(--theme-accent)}
+.source-page .source-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.source-page header {padding-top:16px}
+.source-page nav select {max-width:38%}
+.source-page #themeToggle {min-width:66px}
+.source-page :target {scroll-margin-top:14px}
+.source-page article:target {background:var(--theme-soft);padding-inline:10px}
+@media (max-width:379px) {
+  .guide .top {padding-inline:9px;gap:3px}
+  .guide .brand {font-size:16px;gap:6px}
+  .guide .brand img {width:29px;height:29px}
+  .guide .brand small {display:none}
+  .guide #near {padding-inline:7px;font-size:13px}
+  .guide #near>span:first-child {display:none}
+  .guide #more {width:30px}
+  .guide #themeToggle {font-size:13px;padding-inline:2px}
+  .source-page {padding-inline:12px}
+  .source-page nav {gap:4px}
+  .source-page nav>* {padding:8px 4px;font-size:14px}
+}
+@media (max-width:339px) {
+  .guide .top {padding-inline:7px}
+  .guide #backHome {width:27px}
+  .guide #themeToggle svg {display:none}
+  .guide:lang(en) .brand img {display:none}
+}
+@media print {#themeToggle {display:none}}

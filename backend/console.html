@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江岸慢慢讲 · 本机核验</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper,#f7f5ed);color:var(--theme-text);font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+main,nav{width:min(1090px,92%);margin:auto}
+nav,.line,.heading,.actions,.brand,.totals{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.line,.heading,nav{justify-content:space-between}
+nav{padding:18px 0;border-bottom:1px solid var(--theme-border)}
+.brand{gap:10px}.brand strong{font:700 21px "Songti SC",serif;letter-spacing:1.5px}
+a,summary{color:var(--theme-accent);text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+a:hover{text-decoration-thickness:2px}
+button,select{font:inherit;cursor:pointer}
+#refresh{border-radius:30px;padding:7px 14px;border:1px solid var(--theme-border);background:var(--theme-surface);color:var(--theme-text)}
+#refresh:hover{border-color:var(--theme-accent)}
+#themePicker{font-size:14px}
+.heading{margin:30px 0 18px}
+h1,h2,p{margin:0}h1{font:700 clamp(29px,4vw,40px)/1.3 "Songti SC",serif;letter-spacing:2px}
+h2{font-size:19px;letter-spacing:.04em}
+small,p,th,.note{font-size:14px;color:var(--theme-muted)}
+#status{margin-top:5px}#status.error{color:var(--theme-link)}
+#engine{font-size:14px;line-height:2;background:var(--theme-soft);padding:4px 14px;border-radius:22px}
+.flow,.statistics,#tables{display:grid;gap:14px}
+.flow{grid-template-columns:repeat(3,1fr);gap:30px;margin:18px 0}
+.unit{background:var(--theme-surface);padding:18px 22px;border-radius:16px;position:relative;border:1px solid var(--theme-border)}
+.unit+.unit:before{content:"→";position:absolute;left:-26px;top:36%;color:var(--theme-link);font-size:19px}
+.unit>span{font:600 13px ui-monospace,monospace;color:var(--theme-link)}
+.unit h2{margin:4px 0 2px}.unit p{font-size:13px}
+.unit a{display:inline-block;margin-top:10px;font-size:14px}
+#database{background:var(--theme-accent);color:var(--theme-surface);border-color:transparent}
+#database :is(p,a,span){color:inherit}
+.panel,.statistics{border:1px solid var(--theme-border);border-radius:16px;background:var(--theme-surface);margin:16px 0;padding:20px 23px}
+#schema{scroll-margin:14px}
+#schema summary{font-weight:600}
+#schema summary span{font-size:14px;font-weight:400;float:right}
+#tables{grid-template-columns:1fr 1fr;margin:18px 0 12px}
+#tables div{min-width:0}
+pre,code{font:13px/1.55 ui-monospace,Menlo,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--theme-soft);border-radius:10px;padding:15px;margin:7px 0}
+.statistics{grid-template-columns:repeat(4,1fr);padding-block:14px}
+.statistics div{padding-left:16px;border-left:2px solid var(--theme-border)}
+.statistics div:first-child{border-color:var(--theme-accent)}
+.statistics b,.totals b{display:block;font-weight:600;font-size:28px;line-height:1.3;font-variant-numeric:tabular-nums}
+.totals{gap:8px}
+table{width:100%;text-align:left;border-collapse:collapse;margin-top:12px}
+th,td{border-top:1px solid var(--theme-border);padding:10px 7px;vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:500;font-size:13px}td{font-size:14px;font-variant-numeric:tabular-nums}
+td a{display:inline-block;margin-right:7px}td:not(:first-child){min-width:60px}
+.route-table td:first-child{font-weight:550}
+#catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(211px,100%),1fr));gap:15px;margin-top:16px}
+#catalog a{padding-left:12px;border-left:2px solid var(--theme-link);text-decoration:none}
+#catalog small{display:block;margin-top:3px;font-size:12px}
+#catalog a:hover{text-decoration:underline}
+footer{padding:0 0 30px}details summary:focus-visible{outline:2px solid var(--theme-link)}
+@media(max-width:750px){
+ main,nav{width:93%}nav{gap:12px;padding:12px 0}.actions{gap:10px;font-size:14px}
+ .heading{margin:22px 0 12px;gap:10px}
+ .flow,#tables{grid-template-columns:1fr;gap:9px}
+ .unit{padding:13px 15px}.unit+.unit:before{display:none}
+ .unit a{margin-top:4px}.unit h2{font-size:17px}
+ .panel,.statistics{padding:13px;margin:12px 0}
+ .statistics{grid-template-columns:1fr 1fr}.statistics div{padding-left:10px}
+ #schema summary span{float:none;display:block}
+ #tables pre{font-size:12px}
+ thead{display:none}tbody,td,table{display:block}
+ tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;border-top:1px solid var(--theme-border);padding:12px 0}
+ td{border:0;padding:0}td:before{content:attr(data-name);display:block;font-size:12px;color:var(--theme-muted);font-weight:400}
+ .route-table td:first-child{grid-column:1/-1}
+ .route-table td:last-child{grid-column:1/-1}
+ .line{gap:8px}#themePicker{max-width:100px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand"><img src="/favicon.svg" width="34" height="34" alt=""><strong>江岸慢慢讲</strong><small id="version">本机核验</small></div>
+  <div class="actions">
+    <select id="themePicker" aria-label="界面主题"><option value="warm">暖色 · 浅</option><option value="cool">冷色 · 浅</option><option value="dark">黑色 · 深</option></select>
+    <button type="button" id="themeToggle" aria-label="切换深浅色"></button>
+    <a href="/" target="_blank" rel="noopener">游客导览 ↗</a>
+  </div>
+</nav>
+<main>
+  <div class="heading"><div><h1>路线与问答记录</h1><p id="status" role="status">正在连接本机服务…</p></div>
+    <div class="actions"><span id="engine">正在读取模型配置</span><button id="refresh">刷新记录</button></div>
+  </div>
+  <div class="flow">
+    <div class="unit"><span>01 / frontend/</span><h2>游客前端</h2><p>手机导览、路线图、播放和续听</p><a href="/出处清单.html" target="_blank" rel="noopener" id="catalogLink">查看史料与出处 ↗</a></div>
+    <div class="unit"><span>02 / backend/</span><h2>业务后台</h2><p>Python 接口、史料匹配与校验</p><a href="#answers">核对问答记录 ↓</a></div>
+    <div class="unit" id="database"><span>03 / database/</span><h2 id="sqlite">SQLite 数据库</h2><p id="rowInfo">正在读取表记录</p><a href="#schema" id="showSchema">展开实际表结构 ↓</a></div>
+  </div>
+  <details class="panel" id="schema">
+    <summary>数据库表结构 <span>database/schema.sql</span></summary>
+    <div id="tables"><div><strong>路线选择 · route_plans</strong><pre id="routeSQL"></pre></div>
+      <div><strong>问答记录 · evidence_events</strong><pre id="eventSQL"></pre></div>
+    </div>
+    <p>以上建表语句读取自运行中的 SQLite。相同站序和语言会累计选择次数，每次服务端问答单独记一行</p>
+  </details>
+  <article class="panel" id="plans">
+    <div class="line"><h2>路线选择</h2><div class="totals">累计 <b id="routeTotal">—</b> 次</div></div>
+    <table class="route-table"><thead><tr><th>按游览顺序排列</th><th>语言</th><th>选择次数</th><th>上次选择</th></tr></thead><tbody id="routes"></tbody></table>
+    <p id="routesEmpty">在游客页选择一条路线，这里就会显示站序</p>
+  </article>
+  <div id="answers" class="statistics">
+    <div>模型返回<b id="model">—</b></div><div>缓存命中<b id="cache">—</b></div>
+    <div>规则拦截<b id="policy">—</b></div><div>转本地检索<b id="fallback">—</b></div>
+  </div>
+  <article class="panel">
+    <div class="line"><h2>最近六次服务端问答</h2><small>点史料编号核对原句</small></div>
+    <table><thead><tr><th>处理时间</th><th>方式</th><th>结果</th><th>史料编号</th><th>来源</th><th>耗时</th></tr></thead><tbody id="events"></tbody></table>
+    <p id="empty">暂无服务端问答。浏览器直接回答或拦截的问题不计入此表</p>
+  </article>
+  <details class="panel"><summary>分建筑查看讲解资料</summary><div id="catalog"></div></details>
+  <footer><p>仅本机可见。数据库不保存游客身份、定位、问题原文或录音。页面每 4 秒读取一次</p></footer>
+</main>
+<script src="/records.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const labels = Object.fromEntries(window.RECORDS.buildings.map(b => [b.id,b.zh]));
+const modes = {model:'模型',cache:'缓存',policy:'规则',unavailable:'服务异常',local:'本地',busy:'繁忙'};
+const actions = {answer:'回答',compare:'对比',recommend:'推荐',unknown:'暂无确切资料'};
+const displayTime = stamp => new Date(stamp).toLocaleString('zh-CN',{hour12:false});
+function link(target, label) {
+  const a=document.createElement('a');
+  a.href='/出处清单.html#'+target;
+  a.target='_blank';
+  a.rel='noopener';
+  a.textContent=label;
+  return a;
+}
+function addRow(body, values) {
+  const row = body.insertRow();
+  const titles = body.closest('table').tHead.rows[0].cells;
+  values.forEach((value, i) => {
+    const cell=row.insertCell();
+    cell.dataset.name=titles[i].textContent;
+    if (Array.isArray(value) && value.length) cell.append(...value);
+    else cell.textContent=value && !Array.isArray(value) ? value : '—';
+  });
+}
+let reading=false;
+async function refresh() {
+  if (reading) return;
+  reading=true;
+  try {
+    const response=await fetch('/console.json',{cache:'no-store'});
+    if (!response.ok) throw Error('read');
+    const data=await response.json();
+    const db=data.database;
+    $('version').textContent='本机核验 · v'+data.version;
+    $('sqlite').textContent=db.engine;
+    $('rowInfo').textContent=db.rows.route_plans+' 种路线组合 · '+db.rows.evidence_events+' 条问答';
+    $('routeSQL').textContent=db.schema.route_plans;
+    $('eventSQL').textContent=db.schema.evidence_events;
+    $('engine').textContent=data.configured ? data.model+' · 已配置' : '本地资料模式';
+    $('catalogLink').textContent=data.facts+' 条史料 · '+data.sources+' 个来源 ↗';
+    for (const key of ['model','cache','policy']) $(key).textContent=data.counts[key] || 0;
+    $('fallback').textContent=['local','busy','unavailable'].reduce((n,k)=>n+(data.counts[k]||0),0);
+    if (!$('catalog').children.length) {
+      for (const entry of data.catalog) {
+        const key=Object.keys(labels).find(id=>labels[id]===entry.name) || 'street';
+        const a=link(key,entry.name+' · '+entry.count+' 条');
+        const note=document.createElement('small');
+        note.textContent=entry.sources.join(' / ');
+        a.append(note);
+        $('catalog').append(a);
+      }
+    }
+    $('routeTotal').textContent=data.route_total;
+    $('routesEmpty').hidden=!!data.routes.length;
+    $('routes').replaceChildren();
+    for (const item of data.routes) {
+      addRow($('routes'),[item.stops.map(id=>labels[id]).join(' → '),item.lang==='zh'?'中文':'英文',item.count,displayTime(item.time)]);
+    }
+    $('empty').hidden=!!data.recent.length;
+    $('events').replaceChildren();
+    for (const item of data.recent) {
+      const links=item.ids.map(id=>{
+        const [key,i]=id.split(':');
+        return link(key+'-'+(Number(i)+1),id);
+      });
+      addRow($('events'),[displayTime(item.time),modes[item.mode],actions[item.action]||'本地检索',links,[...new Set(item.sources)].join(' · '),item.ms+' ms']);
+    }
+    $('status').className='';
+    $('status').textContent='上次读取 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+'　·　仅统计服务端收到的请求';
+  } catch {
+    $('status').className='error';
+    $('status').textContent='未能读取最新记录，当前数据可能过期。请检查本机服务后刷新';
+  } finally {reading=false}
+}
+function showSchema() {
+  $('schema').open=true;
+}
+if (location.hash==='#schema') showSchema();
+window.addEventListener('hashchange',()=>{if(location.hash==='#schema')showSchema()});
+$('showSchema').onclick=showSchema;
+$('refresh').onclick=refresh;
+refresh();
+setInterval(()=>{if(!document.hidden)refresh()},4000);
+</script>
+</body>
+</html>

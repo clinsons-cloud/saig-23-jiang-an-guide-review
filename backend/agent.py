@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.request
 
-HOME = Path(__file__).resolve().parent
+HOME = Path(__file__).resolve().parent.parent
 BASE_URL = "https://llm.markyin.com/v1"
 ACTIONS = {"answer", "compare", "recommend", "unknown"}
 BLOCKED = re.compile(
@@ -77,9 +77,10 @@ def complete(key, model, instructions, context):
 
 
 class StoryAgent:
-    def __init__(self):
+    def __init__(self, store):
+        self.store = store
         self.key, self.model = settings()
-        raw = (HOME / "site/records.js").read_text(encoding="utf-8")
+        raw = (HOME / "frontend/records.js").read_text(encoding="utf-8")
         data = json.loads(raw.split("=", 1)[1].strip().rstrip(";"))
         self.names = {b["id"]: b["zh"] for b in data["buildings"]}
         self.names["street"] = "黎黄陂路"
@@ -115,8 +116,6 @@ class StoryAgent:
         self._slots = threading.BoundedSemaphore(4)
         self._calls = collections.deque()
         self._cache = collections.OrderedDict()
-        self._metrics = collections.Counter()
-        self._events = collections.deque(maxlen=6)
         self._cooldown = 0.0
 
     def configured(self):
@@ -131,20 +130,17 @@ class StoryAgent:
 
     def snapshot(self):
         self.configured()
-        with self._mutex:
-            return {"configured": bool(self.key), "model": self.model, "facts": len(self.facts),
-                    "counts": dict(self._metrics), "recent": list(self._events),
-                    "catalog": self.catalog, "sources": self.source_count}
+        return {"configured": bool(self.key), "model": self.model, "facts": len(self.facts),
+                "catalog": self.catalog, "sources": self.source_count, **self.store.summary()}
 
     def _record(self, result, started):
-        with self._mutex:
-            self._metrics[result["mode"]] += 1
-            self._events.appendleft({
-                "time": time.strftime("%H:%M:%S"), "mode": result["mode"],
-                "action": result.get("action", ""), "ids": result.get("ids", []),
-                "sources": [self.facts[i]["source"] for i in result.get("ids", [])],
-                "ms": round((time.monotonic() - started) * 1000)
-            })
+        self.store.record_evidence({
+            "mode": result["mode"],
+            "action": result.get("action", ""),
+            "ids": result.get("ids", []),
+            "sources": [self.facts[i]["source"] for i in result.get("ids", [])],
+            "ms": round((time.monotonic() - started) * 1000)
+        })
         return result
 
     def _validate(self, choice):
