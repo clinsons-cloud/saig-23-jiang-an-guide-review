@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f5ee"><meta name="referrer" content="no-referrer"><title>江岸慢慢讲 · 十栋老建筑的声音</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
+<body class="landing">
+<header><div class="top"><div class="brand"><img src="favicon.svg" width="39" height="39" alt=""><div>江岸慢慢讲<small>JIANG’AN　·　WUHAN</small></div></div>
+<button id="backHome" aria-label="返回十栋建筑 Back" data-icon="left"></button>
+<button id="near"><span data-icon="pin"></span><span id="nearText" data-t="附近听|Nearby"></span></button><button id="more" aria-label="更多 More">•••</button></div>
+</header>
+<dialog id="extras"><div class="tools"><button id="phone" hidden><span data-icon="qr"></span><span data-t="手机听|Phone"></span></button><a href="出处清单.html" target="_blank" rel="noopener" id="refs"><span data-icon="book"></span><span data-t="出处清单|Sources"></span></a><button id="language" aria-label="Switch language">EN</button><button id="allfacts" data-t="本楼资料|All facts"></button><button id="street" data-t="黎黄陂路|Lihuangpi Road"></button><button id="info" data-t="语音与隐私|Voice & privacy"></button><button id="restart" data-t="重新开始一个新的规划|Start a new plan"></button><button id="dismiss" data-t="关闭|Close"></button></div></dialog>
+<main><div id="canvas">
+<section id="welcome"><div class="trailhead"><span data-t="点一栋，听故事|Tap a building to listen"></span><small id="countLabel">01 — 10</small><button id="previewMap" hidden data-t="路线图|Map"></button></div><button id="resumeTrip" hidden></button><div id="stones"></div><small data-t="建筑意象插画 · 非实景|Illustrations, not actual views"></small></section>
+
+<dialog id="mapDialog"><div class="mapbar"><b data-t="路线图|Route map"></b><a id="downloadMap" data-t="保存图片|Save PNG"></a><button id="mapClose" data-t="返回讲解|Back"></button></div><div id="mapScroll"><img id="mapImage" alt="路线图 / Route"></div><div class="mapbar"><button id="zoomMap" data-t="放大 / 还原|Zoom / Fit"></button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a></div></dialog>
+<nav id="steps" hidden aria-label="行程 Stops"></nav>
+<section class="scene">
+<span id="opening" hidden></span>
+<div id="drawing"></div>
+<span class="picturelabel" data-t="AI 生成插画 · 非复原图|AI illustration · Not a reconstruction"></span>
+<button id="prev" aria-label="上一站 Previous" data-icon="left"></button><button id="next" aria-label="下一站 Next" data-icon="right"></button>
+</section>
+<div id="intro"><div id="coord"></div><div class="location"><span data-icon="pin"></span><span id="location"></span><button id="pin" aria-label="地址出处 Address source">[01]</button></div><div class="title"><h1 id="name"></h1><button id="play"><span id="playicon"></span><span id="playtext"></span></button></div>
+<div class="player"><button id="replay" data-icon="replay" aria-label="从头重听 Replay"></button><input aria-label="播放进度 Audio position" type="range" min="0" max="1000" value="0" id="seek"><span id="duration"></span><button id="speed">1×</button></div>
+<div id="trip"><div id="summary"></div><details id="routeList"><summary id="routeTitle"></summary><div id="walkHint"></div></details></div><details id="story"><summary data-t="讲稿与出处|Transcript & sources"></summary><div id="narration"></div><div id="credit"></div><div id="prompts"></div></details><div id="playernote" role="status"></div></div>
+<section id="talk"><div id="modelnote" hidden></div><div id="history" aria-live="polite"></div></section>
+<div id="home"><div id="samples" hidden></div><form id="entry"><div id="micnote" role="status"></div><div class="row"><button type="button" id="mic" data-icon="mic" aria-label="语音输入 Dictate"></button><input type="text" id="q" autocomplete="off" enterkeyhint="send" maxlength="180" aria-label="输入问题 Ask a question" placeholder="问问这栋楼…" required><button type="button" id="routes" data-t="选路线|Tours"></button><button id="send" aria-label="发送 Send" data-icon="up"></button></div><div class="help"><button type="button" id="tips"></button><button type="button" id="reset" hidden data-t="清空对话|Clear chat"></button></div></form></div>
+</div></main>
+<dialog id="sheet"><div id="dialogtitle"><strong id="heading"></strong><button data-icon="x" id="close" aria-label="关闭 Close"></button></div><div id="details"></div></dialog>
+<dialog id="inputsheet"><div class="inputhead"><b data-t="说出问题，核对文字再发送|Dictate, review and send"></b><button id="inputclose" data-icon="x" aria-label="关闭 Close"></button></div><div id="slot"></div></dialog>
+<audio preload="metadata" id="audio" playsinline></audio>
+<script src="records.js"></script><script src="guide.js"></script><script src="player.js"></script><script src="illustration.js"></script><script src="tracks.js"></script><script src="streets.js"></script><script src="slide.js"></script><script src="route.js"></script><script src="app.js"></script></body></html>
