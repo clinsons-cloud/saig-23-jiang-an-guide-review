@@ -2,6 +2,8 @@
 
 为江岸十栋老建筑提供中英文讲解、路线和带出处的问答。可从仓库里的 3.2 版运行，也可以体验已经发布的作品。
 
+此仓库用于公开评审。可直接试用路线、预制音频和内置史料问答。在线模型需要赛事授权配置。
+
 ## 启动
 
 需要 Python 3。运行以下命令后打开 <http://127.0.0.1:8723/>。
@@ -19,4 +21,4 @@
 
 ## 比赛版本
 
-3.2 正式包的应用源码入口。 [对应 Git 提交](https://github.com/clinsons-cloud/saig-23-jiang-an-guide/commit/dc331355885c8466715843dfae6f2dd4551b555a)
+3.2 正式包的应用源码入口。 [对应 Git 提交](https://github.com/clinsons-cloud/saig-23-jiang-an-guide-review/commit/dc331355885c8466715843dfae6f2dd4551b555a)
